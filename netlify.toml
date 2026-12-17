@@ -1,4 +1,6 @@
 [build]
+  # Publish on the first build or any uncertainty. Skip only proven unrelated changes.
+  ignore = """test -n "$CACHED_COMMIT_REF" && test -n "$COMMIT_REF" && git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- web netlify.toml netlify package.json package-lock.json .nvmrc .node-version"""
   publish = "web"
   command = ""
 
